@@ -87,9 +87,8 @@ Controller cursor controls:
 - `+` — show the on-screen cursor
 - `-` — hide the on-screen cursor
 - Left stick — move the cursor
-- `A` — tap; hold `A` while moving the stick to drag
+- `ZR`, `A` — tap; hold `ZR`, `A` while moving the stick to drag
 - Touchscreen — remains available in handheld mode
-- 
 ---
 
 ## Disclaimer
