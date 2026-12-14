@@ -29,6 +29,6 @@ FS_TRACE_SYMBOLS := fsFileRead fsFileWrite fsFileFlush fsFileGetSize fsFileSetSi
 LDFLAGS     += $(foreach symbol,$(FS_TRACE_SYMBOLS),-Wl,--wrap=$(symbol))
 LIBS        := -Wl,--start-group -lEGL -lGLESv2 -lglapi -ldrm_nouveau -lvorbisfile -lvorbis -logg `$(PREFIX)pkg-config --libs freetype2` -lcurl -lmbedtls -lmbedx509 -lmbedcrypto -lwebp -lz -lquickjs -Wl,--end-group -lstdc++ -lnx -lm
 all:
-	$(CC) $(ARCH) -Oz -flto=10 -ffunction-sections -fdata-sections -D__SWITCH__ -I$(LIBNX)/include source/main.c -Llib -L$(PORTLIBS)/lib -L$(LIBNX)/lib -Wl,--whole-archive -landroid -Wl,--no-whole-archive $(LDFLAGS) -Wl,--gc-sections $(LIBS) -o $(WORK)/worker.elf
+	$(CC) $(ARCH) -Oz -flto=10 -ffunction-sections -fdata-sections -D__SWITCH__ -I$(LIBNX)/include -I$(WORK) -I$(PORTLIBS)/include -Wall -Wextra -Werror source/main.c source/cursor.c source/arrow.c -Llib -L$(PORTLIBS)/lib -L$(LIBNX)/lib -Wl,--whole-archive -landroid -Wl,--no-whole-archive $(LDFLAGS) -Wl,--gc-sections $(LIBS) -o $(WORK)/worker.elf
 	# elf2nro skips the entire asset section without a NACP or icon.
 	elf2nro $(WORK)/worker.elf $(WORK)/worker.nro --nacp=$(WORK)/app.nacp --romfsdir=$(WORK)/romfs
