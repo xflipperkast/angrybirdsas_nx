@@ -77,7 +77,7 @@ Place the generated `.nro` and your game APK in the `angrybirdas_nx` folder on t
 ```text
 sd:/switch/angrybirdas_nx/
 ├── angrybirdas_nx.nro
-└── game.apk
+└── All Stars 1.2.8.1.apk
 ```
 
 Launch the app and the installer will prepare the runtime files automatically.
